@@ -1,16 +1,18 @@
-# React + Vite
+# CNAPP Dashboard (React + Tailwind + Zustand)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Dynamic dashboard built from a JSON config (`src/data/dashboard.json`): categories, each with multiple widgets.
 
-Currently, two official plugins are available:
+## Run locally
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Features
+- Dashboard generated from JSON (categories -> widgets)
+- "+ Add Widget" (per category or toolbar) opens a drawer: tick/untick widgets, create a new widget (name + text), search across all widgets, Confirm/Cancel
+- Cross icon on each widget removes it from its category
+- Header search filters widgets on the dashboard
+- Zustand store, persisted to localStorage; menu -> "Reset dashboard"
+- Responsive: 1 / 2 / 3 columns, full-width drawer on mobile
