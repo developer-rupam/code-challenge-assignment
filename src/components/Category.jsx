@@ -1,5 +1,17 @@
 import WidgetCard from './WidgetCard'
 
+/**
+ * A titled section containing a responsive grid of widget cards, plus an
+ * "Add Widget" placeholder tile (hidden while a search is active).
+ *
+ * @param {Object} props
+ * @param {import('../store/useDashboardStore').Category} props.category - Category being rendered.
+ * @param {import('../store/useDashboardStore').Widget[]} props.widgets - Pre-filtered widgets to display.
+ * @param {boolean} props.searching - True while a search term is active.
+ * @param {(categoryId: string) => void} props.onAdd - Opens the Add Widget drawer for this category.
+ * @param {(categoryId: string, widgetId: string) => void} props.onRemove - Hides a widget.
+ * @returns {JSX.Element}
+ */
 export default function Category({ category, widgets, searching, onAdd, onRemove }) {
   return (
     <section className="mt-5 first:mt-0">

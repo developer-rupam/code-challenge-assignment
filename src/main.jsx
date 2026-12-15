@@ -3,6 +3,11 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
+/**
+ * Application entry point: mounts <App /> into the #root element declared in
+ * index.html. StrictMode enables extra development-only checks.
+ */
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />

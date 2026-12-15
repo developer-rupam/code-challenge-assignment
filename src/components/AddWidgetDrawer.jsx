@@ -1,16 +1,35 @@
 import { useMemo, useState } from 'react'
 
+/**
+ * Slide-over panel for choosing which widgets appear on the dashboard.
+ *
+ * Selections are held in local state and only committed when the user clicks
+ * Confirm, so Cancel / backdrop click discards all changes. Users can also
+ * create new text widgets, which are staged in `created` until confirmed.
+ *
+ * @param {Object} props
+ * @param {import('../store/useDashboardStore').Category[]} props.categories - All categories and widgets.
+ * @param {string} [props.initialCategoryId] - Tab to open first; defaults to the first category.
+ * @param {() => void} props.onClose - Dismiss without saving.
+ * @param {(visibleIds: string[], created: Object<string, import('../store/useDashboardStore').Widget[]>) => void} props.onConfirm
+ *   Commit the selection: ids of widgets to show, and newly created widgets keyed by category id.
+ * @returns {JSX.Element}
+ */
 export default function AddWidgetDrawer({ categories, initialCategoryId, onClose, onConfirm }) {
   const [activeTab, setActiveTab] = useState(initialCategoryId || categories[0].id)
+  /** Ids of widgets currently ticked; starts as the widgets already visible. */
   const [checked, setChecked] = useState(() =>
     categories.flatMap((c) => c.widgets.filter((w) => w.visible).map((w) => w.id)),
   )
-  const [created, setCreated] = useState({}) // { categoryId: [widget] }
+  /** Widgets created in this session, keyed by category id. Not saved until Confirm. */
+  const [created, setCreated] = useState({})
   const [query, setQuery] = useState('')
+  // Form fields for the "create new widget" form.
   const [name, setName] = useState('')
   const [text, setText] = useState('')
 
   const q = query.trim().toLowerCase()
+  // Existing widgets merged with the ones staged in this session.
   const allWidgets = useMemo(
     () => categories.map((c) => ({ ...c, widgets: [...c.widgets, ...(created[c.id] || [])] })),
     [categories, created],
@@ -25,12 +44,18 @@ export default function AddWidgetDrawer({ categories, initialCategoryId, onClose
       )
     : (allWidgets.find((c) => c.id === activeTab)?.widgets || []).map((w) => ({ ...w }))
 
+  /** Ticks or unticks a widget by id. */
   const toggle = (id) => setChecked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]))
 
+  /**
+   * Stages a new text widget in the active category, pre-ticks it, and clears the form.
+   * Requires a non-empty name; the body falls back to placeholder text.
+   * @param {import('react').FormEvent} e
+   */
   const addNew = (e) => {
     e.preventDefault()
     if (!name.trim()) return
-    const id = `custom-${Date.now()}`
+    const id = `custom-${Date.now()}` // timestamp keeps ids unique within a session
     const widget = { id, name: name.trim(), type: 'text', text: text.trim() || 'Random text', visible: true }
     setCreated((p) => ({ ...p, [activeTab]: [...(p[activeTab] || []), widget] }))
     setChecked((p) => [...p, id])

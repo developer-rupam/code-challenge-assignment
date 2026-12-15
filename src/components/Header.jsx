@@ -1,7 +1,17 @@
 import { useState } from 'react'
 
+/** Time-range options offered by the toolbar dropdown. The first entry is the default. */
 const RANGES = ['Last 2 days', 'Last 7 days', 'Last 30 days', 'Last 90 days']
 
+/**
+ * Top bar with breadcrumb, global search input and (decorative) user area.
+ * Search state is lifted to the parent so it can filter the dashboard.
+ *
+ * @param {Object} props
+ * @param {string} props.search - Current search text (controlled input).
+ * @param {(value: string) => void} props.onSearch - Called on every keystroke.
+ * @returns {JSX.Element}
+ */
 export default function Header({ search, onSearch }) {
   return (
     <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-slate-200 bg-white px-4 py-2.5 sm:px-6">
@@ -34,11 +44,23 @@ export default function Header({ search, onSearch }) {
   )
 }
 
+/**
+ * Dashboard toolbar: page title plus actions (add widget, refresh, overflow
+ * menu with reset, and a time-range selector). Refresh and range are UI-only
+ * for now; the range does not yet filter any data.
+ *
+ * @param {Object} props
+ * @param {string} props.title - Dashboard title.
+ * @param {() => void} props.onAdd - Opens the Add Widget drawer.
+ * @param {() => void} props.onReset - Restores the default dashboard.
+ * @returns {JSX.Element}
+ */
 export function Toolbar({ title, onAdd, onReset }) {
   const [range, setRange] = useState(RANGES[0])
-  const [rangeOpen, setRangeOpen] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [spin, setSpin] = useState(false)
+  const [rangeOpen, setRangeOpen] = useState(false) // time-range dropdown open?
+  const [menuOpen, setMenuOpen] = useState(false) // overflow ("More") menu open?
+  const [spin, setSpin] = useState(false) // true briefly after Refresh is clicked
+  // Shared classes for the square icon buttons.
   const btn = 'flex h-7 items-center justify-center rounded border border-slate-300 bg-white text-muted hover:border-brand'
 
   return (
@@ -51,6 +73,7 @@ export function Toolbar({ title, onAdd, onReset }) {
         <button
           type="button"
           aria-label="Refresh"
+          // Visual feedback only: spin the icon for 600ms.
           onClick={() => {
             setSpin(true)
             setTimeout(() => setSpin(false), 600)

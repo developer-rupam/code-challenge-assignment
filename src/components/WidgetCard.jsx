@@ -1,5 +1,15 @@
 import { Donut, SegmentBar, EmptyGraph } from './Charts'
 
+/**
+ * Card for a single widget. Picks a renderer from `widget.type` and falls back
+ * to plain text when chart data is missing. The remove button is always visible
+ * on touch/small screens and appears on hover or focus on larger screens.
+ *
+ * @param {Object} props
+ * @param {import('../store/useDashboardStore').Widget} props.widget - Widget to render.
+ * @param {() => void} props.onRemove - Called when the close button is clicked.
+ * @returns {JSX.Element}
+ */
 export default function WidgetCard({ widget, onRemove }) {
   return (
     <div className="group relative flex min-h-[170px] flex-col rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(16,24,64,0.04)] sm:min-h-[138px] lg:min-h-[138px]">

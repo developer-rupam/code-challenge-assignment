@@ -1,10 +1,31 @@
+/**
+ * @typedef {Object} Segment
+ * @property {string} label - Legend label.
+ * @property {number} value - Segment size (relative to the sum of all segments).
+ * @property {string} color - Any valid CSS color.
+ */
+
+/**
+ * Formats a number with thousands separators (en-US).
+ * @param {number} n
+ * @returns {string}
+ */
 const fmt = (n) => n.toLocaleString('en-US')
 
+/**
+ * Donut chart with a centred total and a legend. Drawn with SVG circles whose
+ * `stroke-dasharray` / `stroke-dashoffset` produce each arc, so no chart library is needed.
+ *
+ * @param {Object} props
+ * @param {{total: number, segments: Segment[]}} props.data - Centre total and arc segments.
+ * @returns {JSX.Element}
+ */
 export function Donut({ data }) {
   const { total, segments } = data
   const sum = segments.reduce((a, s) => a + s.value, 0)
-  const r = 42
-  const c = 2 * Math.PI * r
+  const r = 42 // circle radius in the 100x100 viewBox
+  const c = 2 * Math.PI * r // circumference: full arc length
+  // Each arc starts where the previous ones end, so its offset is the cumulative arc length before it.
   const offsets = segments.map((_, i) => segments.slice(0, i).reduce((a, x) => a + (x.value / sum) * c, 0))
   return (
     <div className="flex h-full flex-wrap items-center justify-center gap-x-8 gap-y-3 sm:justify-start sm:pl-2">
@@ -44,6 +65,14 @@ export function Donut({ data }) {
   )
 }
 
+/**
+ * Horizontal stacked bar showing each segment's share, with a total above
+ * and a two-column legend below.
+ *
+ * @param {Object} props
+ * @param {{total: number, totalLabel: string, segments: Segment[]}} props.data - Headline total, its label and bar segments.
+ * @returns {JSX.Element}
+ */
 export function SegmentBar({ data }) {
   const { total, totalLabel, segments } = data
   const sum = segments.reduce((a, s) => a + s.value, 0)
@@ -70,6 +99,13 @@ export function SegmentBar({ data }) {
   )
 }
 
+/**
+ * Placeholder illustration with a caption, shown when a widget has no data.
+ *
+ * @param {Object} props
+ * @param {string} props.text - Caption displayed under the icon.
+ * @returns {JSX.Element}
+ */
 export function EmptyGraph({ text }) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
