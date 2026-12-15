@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --color-page: #eff3fa;
+  --color-navy: #0a1240;
+  --color-brand: #14148c;
+  --color-ink: #0f1230;
+  --color-muted: #6b7185;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}

@@ -1,0 +1,127 @@
+{
+  "title": "CNAPP Dashboard",
+  "categories": [
+    {
+      "id": "cspm",
+      "tab": "CSPM",
+      "name": "CSPM Executive Dashboard",
+      "widgets": [
+        {
+          "id": "cloud-accounts",
+          "name": "Cloud Accounts",
+          "type": "donut",
+          "text": "Connected cloud accounts overview",
+          "visible": true,
+          "data": {
+            "total": 2,
+            "segments": [
+              { "label": "Connected", "value": 2, "color": "#4f6df5" },
+              { "label": "Not Connected", "value": 2, "color": "#e3e8fb" }
+            ]
+          }
+        },
+        {
+          "id": "cloud-risk",
+          "name": "Cloud Account Risk Assessment",
+          "type": "donut",
+          "text": "Risk posture across cloud accounts",
+          "visible": true,
+          "data": {
+            "total": 9659,
+            "segments": [
+              { "label": "Failed", "value": 1689, "color": "#c01818" },
+              { "label": "Warning", "value": 681, "color": "#f5cf3a" },
+              { "label": "Not available", "value": 36, "color": "#c9ced9" },
+              { "label": "Passed", "value": 7253, "color": "#17a34a" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cwpp",
+      "tab": "CWPP",
+      "name": "CWPP Dashboard:",
+      "widgets": [
+        {
+          "id": "top-namespace",
+          "name": "Top 5 Namespace Specific Alerts",
+          "type": "empty",
+          "text": "No Graph data available!",
+          "visible": true
+        },
+        {
+          "id": "workload-alerts",
+          "name": "Workload Alerts",
+          "type": "empty",
+          "text": "No Graph data available!",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "registry",
+      "tab": "Image",
+      "name": "Registry Scan",
+      "widgets": [
+        {
+          "id": "image-risk",
+          "name": "Image Risk Assessment",
+          "type": "bar",
+          "text": "Total Vulnerabilities",
+          "visible": true,
+          "data": {
+            "total": 1470,
+            "totalLabel": "Total Vulnerabilities",
+            "segments": [
+              { "label": "Critical", "value": 9, "color": "#7a1308" },
+              { "label": "High", "value": 150, "color": "#d9291c" },
+              { "label": "Medium", "value": 700, "color": "#f59a3a" },
+              { "label": "Low", "value": 600, "color": "#f7c948" },
+              { "label": "Unknown", "value": 11, "color": "#a8a8a8" }
+            ]
+          }
+        },
+        {
+          "id": "image-issues",
+          "name": "Image Security Issues",
+          "type": "bar",
+          "text": "Total Images",
+          "visible": true,
+          "data": {
+            "total": 2,
+            "totalLabel": "Total Images",
+            "segments": [
+              { "label": "Critical", "value": 2, "color": "#7a1308" },
+              { "label": "High", "value": 2, "color": "#d9291c" },
+              { "label": "Medium", "value": 2, "color": "#f59a3a" },
+              { "label": "Low", "value": 1, "color": "#f7c948" },
+              { "label": "Unknown", "value": 1, "color": "#a8a8a8" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ticket",
+      "tab": "Ticket",
+      "name": "Ticket Overview",
+      "widgets": [
+        {
+          "id": "open-tickets",
+          "name": "Open Tickets",
+          "type": "text",
+          "text": "12 tickets are currently open across all teams.",
+          "visible": false
+        },
+        {
+          "id": "ticket-sla",
+          "name": "SLA Breaches",
+          "type": "text",
+          "text": "3 tickets breached their SLA this week.",
+          "visible": false
+        }
+      ]
+    }
+  ]
+}
